@@ -23,12 +23,6 @@ const UserSchema = new Schema<UserDocument>(
     },
     { timestamps: { createdAt: true, updatedAt: false } }
 );
-
-// Indexes
-UserSchema.index({ googleId: 1 }, { unique: true });
-UserSchema.index({ email: 1 }, { unique: true });
-UserSchema.index({ hasPaid: 1 });
-
 const User: Model<UserDocument> =
     mongoose.models.User ?? mongoose.model<UserDocument>('User', UserSchema);
 

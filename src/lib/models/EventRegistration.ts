@@ -35,10 +35,6 @@ const EventRegistrationSchema = new Schema<EventRegistrationDocument>(
     { timestamps: { createdAt: true, updatedAt: false } }
 );
 
-// Indexes
-EventRegistrationSchema.index({ registrationId: 1 }, { unique: true });
-EventRegistrationSchema.index({ leaderId: 1, eventId: 1 }, { unique: true }); // prevent duplicate
-EventRegistrationSchema.index({ eventId: 1 });
 
 const EventRegistration: Model<EventRegistrationDocument> =
     mongoose.models.EventRegistration ??
